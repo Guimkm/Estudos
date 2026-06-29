@@ -151,7 +151,7 @@ document.addEventListener('keydown', (e) => {
     if (e.code === 'Space') pular(); // descobri essa forma de usar o if agora kkkk
 });
 
-setInterval((e) => {
+setInterval(() => {
     pts++;
     pontos.innerHTML = `
     <p><b>Pontos:</b> ${pts}</p>
