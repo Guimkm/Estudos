@@ -38,9 +38,9 @@ function GNA(min, max) { // gera um valor aleatório interiro
 
 function obstaculos() {
     obst.innerHTML = ''; // restarta
-    let qtdObst = GNA(25, 35);
+    let qtdObst = GNA(25, 30);
     let posicoesUsadas = []; // guarda os X já colocados
-    const DISTANCIA_MINIMA = 900; // px entre obstáculos
+    const DISTANCIA_MINIMA =8900; // px entre obstáculos
 
     for (let i = 0; i < qtdObst; i++) {
         let x;
@@ -85,6 +85,12 @@ function muitoPerto(x, posicoesUsadas, distanciaMinima) {
     return false;
 }
 
+obstaculos(); 
+
+setInterval(() => {
+    obstaculos()
+}, 32000);
+
 
 // ------------ PULO ----------------------
 
@@ -121,7 +127,7 @@ function gameLoop() {
         noChao = true;
     }
 
-    dino.style.bottom = (50 - posY) + 'px'; // define a posição do dino para representar o dino
+    dino.style.bottom = (300 - posY) + 'px'; // define a posição do dino para representar o dino
 
     const hitD = document.querySelector(".hitboxD");
 
@@ -145,8 +151,6 @@ document.addEventListener('keydown', (e) => {
     if (e.code === 'Space') pular(); // descobri essa forma de usar o if agora kkkk
 });
 
-setInterval(obstaculos(), 32000);
-
 setInterval((e) => {
     pts++;
     pontos.innerHTML = `
@@ -158,18 +162,30 @@ setInterval((e) => {
     localStorage.clear(); // impede q acabe criando varios items no banco de dados do localStorage
     localStorage.setItem("pontosMax", ptsMax); // armazena o valor no banco de dados do navegador e impede que ele desapareça quando o jogo resetar. 
 }
-}, 0.00001);
+}, 1);
 
-/*
-// acelera a animação do .awa ao longo do tempo
-let velocidade = 32; // começa em 32s
+/* -------------------- Aceleração com o tempo de jogo -----------------------
 
+let intervaloObstaculos;
+let velocidade = 32000; // em ms, igual à animação
+
+function iniciarCiclo() {
+    clearInterval(intervaloObstaculos); // cancela o intervalo anterior
+
+    intervaloObstaculos = setInterval(() => {
+        obstaculos();
+    }, velocidade);
+}
+
+// no lugar do seu setInterval de acelerar:
 function acelerar() {
-    if (velocidade > 16) {
-        velocidade -= 0.1; // diminui a duração (= fica mais rápido)
-        awa.style.animationDuration = velocidade + 's';
+    if (velocidade > 16000) {
+        velocidade -= 500;
+        awa.style.animationDuration = (velocidade / 1000) + 's';
+        iniciarCiclo(); // reinicia o intervalo com a nova velocidade
     }
 }
 
-// acelera a cada 2 segundos
-setInterval(acelerar, 9375);*/
+obstaculos();       // primeira geração
+iniciarCiclo();     // inicia o ciclo
+setInterval(acelerar, 2000); // acelera a cada 2s */
